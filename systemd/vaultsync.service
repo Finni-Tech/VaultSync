@@ -1,0 +1,10 @@
+[Unit]
+Description=VaultSync Automated Encrypted Backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/vaultsync.sh /etc/vaultsync/backup.conf
+Nice=10
+IOSchedulingClass=best-effort
