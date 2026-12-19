@@ -1,0 +1,25 @@
+# Ordner, die gesichert werden sollen (Leerzeichen-getrennt)
+BACKUP_DIRS="/etc/caddy /var/www"
+
+# Optional: MySQL/MariaDB Datenbankname (leer lassen zum Überspringen)
+MYSQL_DB=""
+MYSQL_USER="backup_user"
+MYSQL_PASS=""
+
+# Lokales Backup-Ziel & Aufbewahrung in Tagen
+LOCAL_BACKUP_DIR="/var/backups/vaultsync"
+RETENTION_DAYS=14
+
+# Pfad zur Datei mit dem GPG-Passwort (chmod 600!)
+GPG_PASSPHRASE_FILE="/root/.vaultsync_passphrase"
+
+# Remote-Methode: "rclone", "sftp" oder "none"
+REMOTE_TYPE="rclone"
+RCLONE_REMOTE="hetzner:server-backups"
+
+# Nur für REMOTE_TYPE="sftp"
+SFTP_TARGET="user@backup.example.com"
+SFTP_DIR="/backups/server1"
+
+# Optionaler Discord-Webhook für Fehler/Statusmeldungen
+DISCORD_WEBHOOK_URL=""
